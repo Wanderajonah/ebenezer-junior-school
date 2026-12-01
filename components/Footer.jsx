@@ -21,23 +21,6 @@ import {
 export default function Footer() {
   return (
     <>
-      {/* Call to action */}
-      <section className="section" id="cta">
-        <div className="container">
-          <div className="cta reveal" style={{ backgroundImage: "url('/assets/images/cta-bg.jpg')" }}>
-            <div className="container">
-              <span className="offer-pill"><Icon name="gift" /> Free admission &amp; school uniform for the first 20 children</span>
-              <h2>Begin Your Child&apos;s Journey With Us</h2>
-              <p>Give your child the gift of a strong, joyful start. Places are limited and the new academic year fills quickly — book a visit today and see our campus on Hoima Road, Nampunge.</p>
-              <div className="cta-buttons">
-                <Link className="btn btn--gold btn--shine" href="/admissions"><Icon name="send" /> Apply for Admission</Link>
-                <Link className="btn btn--ghost" href="/contact"><Icon name="phone" /> Talk to Us</Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <footer className="footer" role="contentinfo">
         <div className="container">
           <div className="footer-grid">

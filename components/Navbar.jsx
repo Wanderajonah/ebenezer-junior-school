@@ -17,17 +17,7 @@ import {
 
 const NAV = [
   { href: '/', label: 'Home' },
-  {
-    href: '/about',
-    label: 'About',
-    children: [
-      { href: '/about', label: 'About the School' },
-      { href: '/about#mission', label: 'Mission & Vision' },
-      { href: '/about#values', label: 'Our Core Values' },
-      { href: '/about#history', label: 'School History' },
-      { href: '/about#philosophy', label: 'Our Philosophy' },
-    ],
-  },
+  { href: '/about', label: 'About' },
   {
     href: '/curriculum',
     label: 'Curriculum',
@@ -178,6 +168,17 @@ export default function Navbar() {
         onClick={() => setMobileOpen(false)}
       />
       <nav className={`mobile-nav${mobileOpen ? ' open' : ''}`} id="mobileNav" aria-label="Mobile navigation">
+        <div className="mobile-nav__head">
+          <span className="mobile-nav__title">Menu</span>
+          <button
+            className="mobile-nav__close"
+            type="button"
+            aria-label="Close menu"
+            onClick={() => setMobileOpen(false)}
+          >
+            <Icon name="x" />
+          </button>
+        </div>
         {NAV.map((item) =>
           item.children ? (
             <div className="mobile-group" key={item.href}>

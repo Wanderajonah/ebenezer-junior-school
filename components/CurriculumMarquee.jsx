@@ -69,7 +69,7 @@ export default function CurriculumMarquee() {
             <span className="curriculum-marquee__title-strong">Learning</span>
             <span className="curriculum-marquee__title-light">for life</span>
           </h2>
-          <Link className="btn curriculum-marquee__btn" href="/curriculum">
+          <Link className="btn btn--gold" href="/curriculum">
             Explore Our Curriculum
           </Link>
         </div>

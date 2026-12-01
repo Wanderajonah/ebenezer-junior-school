@@ -54,6 +54,44 @@ export default function SiteEffects() {
     };
   }, []);
 
+  // Gentle parallax on large media as the page scrolls.
+  useEffect(() => {
+    const media = Array.from(document.querySelectorAll('[data-parallax]'));
+    if (!media.length || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
+
+    let raf = 0;
+    const update = () => {
+      const vh = window.innerHeight;
+      media.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.bottom < -160 || rect.top > vh + 160) return;
+
+        const max = parseFloat(el.dataset.parallax) || 24;
+        // The image is scaled up 6%, so it can move by at most ~3% of its
+        // height before an edge would show.
+        const amount = Math.min(max, rect.height * 0.03);
+        const progress = (rect.top + rect.height / 2 - vh / 2) / (vh / 2 + rect.height / 2);
+        el.style.setProperty('--py', `${(progress * amount).toFixed(2)}px`);
+      });
+    };
+
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
   // Back-to-top visibility.
   useEffect(() => {
     const button = document.getElementById('backToTop');

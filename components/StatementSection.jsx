@@ -22,9 +22,44 @@ export default function StatementSection() {
     if (!section || !sticky || !title) return undefined;
 
     let raf = 0;
+    const mobileQuery = window.matchMedia('(max-width: 680px)');
+
+    const applyProgress = (progress) => {
+      const bigScale = 1 + progress * 8;
+      const bigOpacity = progress < 0.65 ? 1 : Math.max(0, 1 - (progress - 0.65) / 0.35);
+      title.style.transform = `scale(${bigScale.toFixed(3)})`;
+      title.style.opacity = bigOpacity.toFixed(3);
+
+      if (sub) {
+        const subScale = 1 + progress * 1.4;
+        sub.style.transform = `translateY(-50%) scale(${subScale.toFixed(3)})`;
+      }
+    };
+
     const update = () => {
       const rect = section.getBoundingClientRect();
       const vh = window.innerHeight;
+
+      // Phones: keep the zoom, but pin a shorter centred band so the section
+      // does not take over the whole viewport.
+      if (mobileQuery.matches) {
+        const panelHeight = Math.round(vh * 0.6);
+        const pinnedTop = Math.round((vh - panelHeight) / 2);
+
+        sticky.style.position = 'sticky';
+        sticky.style.top = `${pinnedTop}px`;
+        sticky.style.bottom = 'auto';
+        sticky.style.left = '0px';
+        sticky.style.right = '0px';
+        sticky.style.height = `${panelHeight}px`;
+
+        const scrollable = rect.height - panelHeight;
+        const progress = scrollable > 0
+          ? Math.min(1, Math.max(0, (pinnedTop - rect.top) / scrollable))
+          : 0;
+        applyProgress(progress);
+        return;
+      }
 
       // Pin the panel to the viewport while the wrapper is in range.
       if (rect.top <= 0 && rect.bottom >= vh) {
@@ -46,16 +81,7 @@ export default function StatementSection() {
 
       const scrollable = rect.height - vh;
       const progress = scrollable > 0 ? Math.min(1, Math.max(0, -rect.top / scrollable)) : 0;
-
-      const bigScale = 1 + progress * 8;
-      const bigOpacity = progress < 0.65 ? 1 : Math.max(0, 1 - (progress - 0.65) / 0.35);
-      title.style.transform = `scale(${bigScale.toFixed(3)})`;
-      title.style.opacity = bigOpacity.toFixed(3);
-
-      if (sub) {
-        const subScale = 1 + progress * 1.4;
-        sub.style.transform = `translateY(-50%) scale(${subScale.toFixed(3)})`;
-      }
+      applyProgress(progress);
     };
 
     const onScroll = () => {
@@ -66,9 +92,11 @@ export default function StatementSection() {
     update();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
+    mobileQuery.addEventListener?.('change', onScroll);
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
+      mobileQuery.removeEventListener?.('change', onScroll);
       cancelAnimationFrame(raf);
     };
   }, []);

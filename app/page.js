@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import Icon from '@/components/Icon';
-import Counter from '@/components/Counter';
 import GalleryGrid from '@/components/GalleryGrid';
 import CurriculumMarquee from '@/components/CurriculumMarquee';
 import HeroSlider from '@/components/HeroSlider';
 import StatementSection from '@/components/StatementSection';
+import StatsSlider from '@/components/StatsSlider';
 import Testimonials from '@/components/Testimonials';
+import SchoolActivities from '@/components/SchoolActivities';
 import {
   SCHOOL_ESTABLISHED,
   SCHOOL_NAME,
@@ -80,6 +81,15 @@ const galleryPreview = [
   { src: '/assets/images/g-campus.jpg', title: 'Our Campus', cat: 'Campus' },
 ];
 
+const schoolActivities = [
+  { src: '/assets/images/g-classroom.jpg', alt: 'Learners working in a bright primary classroom' },
+  { src: '/assets/images/african-kids-classroom.jpg', alt: 'Pupils learning together during a classroom activity' },
+  { src: '/assets/images/g-nursery.jpg', alt: 'Young children learning through play in the nursery' },
+  { src: '/assets/images/g-children.jpg', alt: 'Smiling pupils in their school uniform' },
+  { src: '/assets/images/g-campus.jpg', alt: 'Children taking part in an outdoor school activity' },
+  { src: '/assets/images/g-playground.jpg', alt: 'Pupils playing together on the school playground' },
+];
+
 export default function HomePage() {
   return (
     <main id="main">
@@ -113,7 +123,7 @@ export default function HomePage() {
       <section className="section" id="welcome">
         <div className="container split">
           <div className="split-media reveal reveal--left">
-            <div className="img-frame img-main">
+            <div className="img-frame img-main" data-parallax="14">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/assets/images/about.jpg" alt="A teacher guiding a young learner in the classroom" loading="lazy" width="800" height="1000" />
             </div>
@@ -145,22 +155,12 @@ export default function HomePage() {
       </section>
 
       {/* ======================= STATS ======================= */}
-      <section className="section stats" id="stats" aria-label="School statistics">
-        <div className="container stats-grid">
-          {stats.map((stat, index) => (
-            <div className={`stat reveal d-${index + 1}`} key={stat.label}>
-              <div className="stat-icon"><Icon name={stat.icon} /></div>
-              <div className="num"><Counter target={stat.num} suffix={stat.suffix} /></div>
-              <div className="label">{stat.label}</div>
-            </div>
-          ))}
-        </div>
-      </section>
+      <StatsSlider items={stats} />
 
       {/* ======================= ABOUT ======================= */}
       <section className="section about-feature" id="about">
         <div className="container about-feature__grid">
-          <div className="about-feature__media reveal reveal--left">
+          <div className="about-feature__media reveal reveal--left" data-parallax="18">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/images/about-main.jpg"
@@ -272,15 +272,15 @@ export default function HomePage() {
             secondary schools of their choice — a reflection of their hard work, our strong foundations
             and teachers who never give up on a child.
           </p>
-          <Link className="destinations__btn" href="/about">
+          <Link className="btn btn--gold" href="/about">
             See Our Results
           </Link>
         </div>
-        <div className="destinations__media">
+        <div className="destinations__media reveal reveal--media" data-parallax="22">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/assets/images/african-kids-classroom.jpg"
-            alt="Ebenezer Junior pupils learning together in class"
+            src="/assets/images/2.jpg"
+            alt="A smiling Ebenezer Junior pupil with her books and school bag"
             loading="lazy"
           />
           <div className="destinations__stat">
@@ -368,7 +368,7 @@ export default function HomePage() {
       {/* ======================= HEADMASTER'S MESSAGE ======================= */}
       <section className="section headmaster-section" id="headmaster">
         <div className="container headmaster-grid">
-          <div className="headmaster-media reveal reveal--left">
+          <div className="headmaster-media reveal reveal--left" data-parallax="18">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/images/headmaster.jpg"
@@ -424,6 +424,9 @@ export default function HomePage() {
           <Testimonials items={testimonials} />
         </div>
       </section>
+
+      {/* ======================= SCHOOL ACTIVITIES ======================= */}
+      <SchoolActivities items={schoolActivities} />
     </main>
   );
 }
